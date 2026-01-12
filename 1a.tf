@@ -10,6 +10,12 @@ terraform {
       source  = "hashicorp/tls"
       version = "4.1.0"
     }
+    local = {
+      source = "hashicorp/local"
+    }
+    random = {
+      source = "hashicorp/random"
+    }
   }
 }
 
@@ -345,4 +351,19 @@ resource "aws_iam_instance_profile" "EC2_Profile" {
   name = "EC2_Profile"
   role = aws_iam_role.EC2_Role.name
 }
-
+# 1cA
+#Build internal endpoints for the following resources     
+#SSM, EC2Messages, SSMMessages (Session Manager)
+#CloudWatch Logs  
+#Secrets Manager
+#KMS (optional but realistic)
+#Build an s3 endpoint that routes traffic privately through privatelink which will allow
+#your ec2 instance to download packages from the internet without having to use an 
+#internet gateway or nat gateway
+#There is a few things to work out and you can run the test but thats it for 1cA
+resource "aws_db_proxy_endpoint" "example" {
+  db_proxy_name          = aws_db_proxy.test.name
+  db_proxy_endpoint_name = "example"
+  vpc_subnet_ids         = aws_subnet.test[*].id
+  target_role            = "READ_ONLY"
+}
